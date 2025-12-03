@@ -1,0 +1,83 @@
+.servicesSection {
+    padding: var(--spacing-4xl) 0;
+    background-color: var(--color-white);
+}
+
+.sectionTitle {
+    font-size: 2rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-3xl);
+    text-align: center;
+    font-weight: 700;
+}
+
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-2xl);
+}
+
+.serviceCard {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.serviceCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-green);
+}
+
+.serviceIcon {
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-lg);
+    transition: color var(--transition-normal);
+}
+
+.serviceCard:hover .serviceIcon {
+    color: var(--color-green);
+}
+
+.serviceTitle {
+    font-size: 1.25rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.serviceDescription {
+    color: var(--color-gray-600);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.learnMore {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-green);
+    font-weight: 500;
+    font-size: 0.9375rem;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .servicesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .servicesGrid {
+        grid-template-columns: 1fr;
+    }
+}

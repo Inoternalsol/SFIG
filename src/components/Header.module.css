@@ -1,0 +1,221 @@
+.header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.headerContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    gap: var(--spacing-2xl);
+}
+
+.logo {
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logoImage {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.logoText {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1;
+}
+
+.logoSubtitle {
+    font-size: 0.65rem;
+    color: var(--color-gray-600);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+}
+
+.nav {
+    display: flex;
+    gap: var(--spacing-2xl);
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.navLink {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    padding: var(--spacing-sm) 0;
+    position: relative;
+    transition: color var(--transition-fast);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.navLink:hover {
+    color: var(--color-green);
+}
+
+.chevron {
+    transition: transform var(--transition-fast);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    min-width: 600px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+    margin-top: var(--spacing-sm);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+}
+
+.dropdownOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdownGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.dropdownHeader {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-green);
+    padding-bottom: 4px;
+    display: inline-block;
+}
+
+.dropdownMenu a {
+    display: block;
+    padding: var(--spacing-xs) 0;
+    color: var(--color-charcoal);
+    transition: color var(--transition-fast);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.dropdownMenu a:hover {
+    color: var(--color-green);
+    padding-left: 4px;
+}
+
+.headerCta {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.mobileToggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-navy);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+}
+
+@media (max-width: 968px) {
+    .nav {
+        gap: var(--spacing-lg);
+    }
+
+    .logoImage {
+        height: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background-color: var(--color-white);
+        box-shadow: var(--shadow-lg);
+        padding: var(--spacing-lg);
+        flex-direction: column;
+        align-items: flex-start;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-base);
+    }
+
+    .navOpen {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdownMenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        margin-top: var(--spacing-xs);
+        padding-left: var(--spacing-md);
+        display: flex;
+        flex-direction: column;
+        min-width: auto;
+        gap: var(--spacing-lg);
+    }
+
+    .dropdownOpen {
+        transform: none;
+    }
+
+    .mobileToggle {
+        display: block;
+    }
+
+    .headerCta {
+        display: none;
+    }
+
+    .headerContent {
+        padding: var(--spacing-md) 0;
+    }
+
+    .logoImage {
+        height: 45px;
+    }
+}

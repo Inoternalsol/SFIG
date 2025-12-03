@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// General inquiries and cost calculator submissions
+model Inquiry {
+  id          String   @id @default(cuid())
+  type        String   // "general", "care", "cost_calculator"
+  name        String
+  email       String
+  phone       String?
+  message     String?
+  
+  // Cost Calculator specific fields
+  serviceType String?
+  hoursPerWeek Int?
+  estimatedCost Float?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Job applications
+model JobApplication {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  position    String
+  experience  String
+  resumeUrl   String?  // For future file upload
+  coverLetter String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Staffing requests (urgent shift filler)
+model StaffingRequest {
+  id          String   @id @default(cuid())
+  facilityName String
+  contactName String
+  email       String
+  phone       String
+  roleNeeded  String   // "RN", "RPN", "PSW", etc.
+  shiftDate   String
+  shiftTime   String
+  urgent      Boolean  @default(false)
+  notes       String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Newsletter subscribers
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

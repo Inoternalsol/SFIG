@@ -1,0 +1,153 @@
+.newsletter {
+    background: linear-gradient(135deg, var(--color-navy) 0%, #004d40 100%);
+    padding: 5rem 0;
+    color: var(--color-white);
+}
+
+.newsletterContent {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+}
+
+.newsletterText h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-white);
+}
+
+.newsletterText p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.newsletterForm {
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+}
+
+.inputGroup {
+    display: flex;
+    align-items: center;
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    margin-bottom: var(--spacing-md);
+}
+
+.inputIcon {
+    color: var(--color-gray-400);
+    margin-left: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.emailInput {
+    flex: 1;
+    border: none;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    color: var(--color-charcoal);
+}
+
+.emailInput::placeholder {
+    color: var(--color-gray-400);
+}
+
+.emailInput:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.submitButton {
+    background: var(--color-green);
+    color: var(--color-white);
+    border: none;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.submitButton:hover:not(:disabled) {
+    background: #00954a;
+    transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.privacyNote {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin: 0;
+}
+
+.successMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background: rgba(0, 166, 81, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.successMessage svg {
+    color: var(--color-green);
+}
+
+.errorMessage {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: #ff6b6b;
+    font-size: 0.875rem;
+    margin-top: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .newsletterContent {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+        text-align: center;
+    }
+
+    .newsletterText h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .inputGroup {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .inputIcon {
+        display: none;
+    }
+
+    .emailInput {
+        width: 100%;
+        text-align: center;
+    }
+
+    .submitButton {
+        width: 100%;
+    }
+}

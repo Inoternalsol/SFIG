@@ -1,0 +1,44 @@
+.cta {
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+    padding: 5rem 0;
+}
+
+.ctaContent {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ctaHeadline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: var(--spacing-md);
+}
+
+.ctaSubheadline {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.ctaButton {
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    border: none;
+}
+
+.ctaButton:hover {
+    background-color: var(--color-green);
+    color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+    .ctaHeadline {
+        font-size: 2rem;
+    }
+
+    .ctaSubheadline {
+        font-size: 1.125rem;
+    }
+}

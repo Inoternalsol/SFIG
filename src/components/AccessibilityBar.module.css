@@ -1,0 +1,58 @@
+.accessibilityBar {
+    background-color: var(--color-gray-100);
+    border-bottom: 1px solid var(--color-gray-200);
+    padding: var(--spacing-sm) 0;
+    font-size: 0.875rem;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.label {
+    font-weight: 600;
+    color: var(--color-gray-800);
+}
+
+.buttonGroup {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-sm);
+    color: var(--color-gray-800);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.button:hover {
+    background-color: var(--color-gray-100);
+    border-color: var(--color-navy);
+}
+
+.button.active {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border-color: var(--color-navy);
+}
+
+@media (max-width: 768px) {
+    .controls {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .label {
+        width: 100%;
+    }
+}

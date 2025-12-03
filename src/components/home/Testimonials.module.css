@@ -1,0 +1,105 @@
+.testimonials {
+    background-color: var(--color-white);
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.sectionSubtitle {
+    font-size: 1.125rem;
+    color: var(--color-gray-600);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.testimonialsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-2xl);
+}
+
+.testimonialCard {
+    background-color: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonialCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.quoteIcon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.quote {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+    font-style: italic;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    border-top: 2px solid var(--color-gray-100);
+    padding-top: var(--spacing-md);
+}
+
+.authorAvatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-green) 100%);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.authorName {
+    font-weight: 600;
+    color: var(--color-navy);
+    margin: 0;
+}
+
+.authorRole {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+    margin: 0;
+}
+
+.rating {
+    display: flex;
+    gap: 4px;
+    color: #fbbf24;
+    margin-bottom: var(--spacing-md);
+}
+
+@media (max-width: 968px) {
+    .testimonialsGrid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+}

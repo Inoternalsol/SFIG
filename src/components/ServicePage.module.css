@@ -1,0 +1,165 @@
+.servicePage {
+    background-color: var(--color-white);
+}
+
+.introSection {
+    padding: var(--spacing-4xl) 0;
+    text-align: center;
+}
+
+.introContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.introText {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-charcoal);
+}
+
+.sectionTitle {
+    font-size: 2rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-2xl);
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Features Section */
+.featuresSection {
+    padding: var(--spacing-4xl) 0;
+    background-color: var(--color-off-white);
+}
+
+.featuresGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-2xl);
+}
+
+.featureCard {
+    background: var(--color-white);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    text-align: center;
+}
+
+.featureCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.featureIcon {
+    color: var(--color-green);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+}
+
+.featureTitle {
+    font-size: 1.25rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.featureDescription {
+    color: var(--color-gray-600);
+    line-height: 1.6;
+}
+
+/* Benefits Section */
+.benefitsSection {
+    padding: var(--spacing-4xl) 0;
+}
+
+.benefitsContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.benefitsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.benefitItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    font-size: 1.125rem;
+    color: var(--color-charcoal);
+}
+
+.benefitIcon {
+    color: var(--color-green);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+/* CTA Section */
+.ctaSection {
+    background: linear-gradient(135deg, rgba(0, 51, 102, 0.95) 0%, rgba(0, 122, 51, 0.95) 100%),
+        url('/images/caregiver_with_senior_1764628068719.png') center/cover;
+    padding: var(--spacing-5xl) 0;
+    text-align: center;
+    color: var(--color-white);
+}
+
+.ctaContent {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-xl) 0;
+}
+
+.ctaContent h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-white);
+}
+
+.ctaContent p {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-2xl);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.ctaButtons {
+    padding-bottom: var(--spacing-4xl);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .featuresGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .featuresGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefitsList {
+        grid-template-columns: 1fr;
+    }
+
+    .introText {
+        font-size: 1.125rem;
+    }
+
+    .sectionTitle {
+        font-size: 1.75rem;
+    }
+
+    .ctaContent h2 {
+        font-size: 2rem;
+    }
+}

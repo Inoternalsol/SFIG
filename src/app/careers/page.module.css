@@ -1,0 +1,308 @@
+.main {
+    background-color: var(--color-white);
+}
+
+/* Intro Section */
+.introSection {
+    padding: var(--spacing-4xl) 0;
+    text-align: center;
+    background-color: var(--color-white);
+}
+
+.introContent {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.introContent h2 {
+    font-size: 2.5rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-lg);
+}
+
+.introContent p {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    line-height: 1.8;
+}
+
+/* Benefits Section */
+.benefitsSection {
+    padding: var(--spacing-4xl) 0;
+    background-color: var(--color-off-white);
+}
+
+.sectionHeader {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-3xl);
+}
+
+.sectionHeader h2 {
+    font-size: 2rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+}
+
+.sectionHeader p {
+    color: var(--color-gray-600);
+    font-size: 1.125rem;
+}
+
+.benefitsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.benefitCard {
+    background: var(--color-white);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.benefitCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.benefitIcon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(0, 51, 102, 0.1) 0%, rgba(0, 166, 81, 0.1) 100%);
+    color: var(--color-green);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.benefitCard h3 {
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.25rem;
+}
+
+.benefitCard p {
+    color: var(--color-gray-600);
+    line-height: 1.6;
+}
+
+/* Jobs Section */
+.jobsSection {
+    padding: var(--spacing-4xl) 0;
+}
+
+.sectionTitle {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-3xl);
+}
+
+.jobsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+}
+
+.jobCard {
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-gray-200);
+}
+
+.jobHeader {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.jobIconWrapper {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-off-white);
+    color: var(--color-navy);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.departmentTag {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-green);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.jobHeader h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--color-navy);
+}
+
+.jobDetails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+.jobDetail {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-gray-600);
+    font-size: 0.9375rem;
+}
+
+.jobDetail svg {
+    color: var(--color-green);
+}
+
+.applyBtn {
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* Application Section */
+.applicationSection {
+    padding: var(--spacing-5xl) 0;
+    background: linear-gradient(135deg, var(--color-navy) 0%, #004d40 100%);
+    color: var(--color-white);
+}
+
+.applicationLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+}
+
+.applicationInfo h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-white);
+}
+
+.applicationInfo p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-2xl);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.applicationSteps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.applicationSteps li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: 1.125rem;
+}
+
+.applicationSteps li svg {
+    color: var(--color-green);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: var(--radius-full);
+    box-sizing: content-box;
+}
+
+.applicationCard {
+    background: var(--color-white);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    color: var(--color-charcoal);
+}
+
+.formTitle {
+    font-size: 1.5rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-gray-200);
+    padding-bottom: var(--spacing-sm);
+}
+
+.applicationForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.submitBtn {
+    margin-top: var(--spacing-sm);
+}
+
+.successMessage {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.successIcon {
+    color: var(--color-green);
+    margin-bottom: var(--spacing-md);
+}
+
+.successMessage h3 {
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+}
+
+.successMessage p {
+    color: var(--color-gray-600);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .applicationLayout {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+    }
+
+    .jobsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .benefitsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .introContent h2 {
+        font-size: 2rem;
+    }
+}

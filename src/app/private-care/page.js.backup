@@ -1,0 +1,242 @@
+'use client'
+
+import { useState } from 'react'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import { Heart, Home, Users, Clock, Shield, Star, AlertCircle } from 'lucide-react'
+import Card from '@/components/Card'
+import Button from '@/components/Button'
+import Input, { Select } from '@/components/Input'
+import { getErrorMessage } from '@/lib/validation'
+import styles from './page.module.css'
+
+export default function PrivateCarePage() {
+    const [calculatorData, setCalculatorData] = useState({
+        serviceType: '',
+        hoursPerWeek: '',
+        name: '',
+        email: '',
+        phone: ''
+    })
+    const [estimatedCost, setEstimatedCost] = useState(null)
+
+    const services = [
+        {
+            icon: <Heart size={40} />,
+            title: 'Personal Care',
+            description: 'Assistance with bathing, dressing, grooming, and mobility.',
+            features: ['Bathing & Hygiene', 'Dressing Assistance', 'Mobility Support']
+        },
+        {
+            icon: <Home size={40} />,
+            title: 'Homemaking',
+            description: 'Light housekeeping, meal preparation, and errands.',
+            features: ['Meal Preparation', 'Light Cleaning', 'Grocery Shopping']
+        },
+        {
+            icon: <Users size={40} />,
+            title: 'Companionship',
+            description: 'Social interaction, conversation, and activity engagement.',
+            features: ['Conversation', 'Activities', 'Emotional Support']
+        },
+        {
+            icon: <Clock size={40} />,
+            title: 'Respite Care',
+            description: 'Temporary relief for family caregivers.',
+            features: ['Flexible Scheduling', 'Trained Caregivers', 'Peace of Mind']
+        }
+    ]
+
+    const caregiver = {
+        name: 'Maria Santos',
+        experience: '12 years',
+        specialties: ['Dementia Care', 'Post-Surgery Recovery', 'Companionship'],
+        bio: 'Maria is a compassionate caregiver with over a decade of experience providing exceptional in-home care.'
+    }
+
+    const handleCalculate = async (e) => {
+        e.preventDefault()
+        const rates = {
+            'personal-care': 35,
+            'homemaking': 28,
+            'companionship': 25,
+            'respite': 32
+        }
+
+        const hourlyRate = rates[calculatorData.serviceType] || 30
+        const weeklyHours = parseInt(calculatorData.hoursPerWeek) || 0
+        const monthlyCost = hourlyRate * weeklyHours * 4
+
+        setEstimatedCost(monthlyCost)
+
+        // Submit to database
+        try {
+            const response = await fetch('/api/inquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'cost_calculator',
+                    ...calculatorData,
+                    estimatedCost: monthlyCost
+                })
+            })
+
+            if (response.ok) {
+                console.log('Cost calculator data saved to database')
+            }
+        } catch (error) {
+            console.error('Error saving to database:', error)
+        }
+    }
+
+    return (
+        <>
+            <Header />
+            <main>
+                {/* Hero */}
+                <section className={styles.hero}>
+                    <div className="container">
+                        <h1>Private Home Care</h1>
+                        <p className={styles.heroSubtitle}>
+                            Compassionate, professional care for your loved ones in the comfort of home
+                        </p>
+                    </div>
+                </section>
+
+                {/* Services Grid */}
+                <section className="section">
+                    <div className="container">
+                        <h2 className="text-center">Our Services</h2>
+                        <div className={styles.servicesGrid}>
+                            {services.map((service, index) => (
+                                <Card key={index} hover className={styles.serviceCard}>
+                                    <div className={styles.serviceIcon}>{service.icon}</div>
+                                    <h3>{service.title}</h3>
+                                    <p>{service.description}</p>
+                                    <ul className={styles.featureList}>
+                                        {service.features.map((feature, i) => (
+                                            <li key={i}>
+                                                <Shield size={16} />
+                                                {feature}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Caregiver Spotlight */}
+                <section className={`${styles.spotlightSection} section bg-surface`}>
+                    <div className="container">
+                        <h2 className="text-center">Meet Your Caregiver</h2>
+                        <Card className={styles.caregiverCard}>
+                            <div className={styles.caregiverPhoto}>
+                                <div className={styles.photoPlaceholder}>
+                                    {caregiver.name.split(' ').map(n => n[0]).join('')}
+                                </div>
+                            </div>
+                            <div className={styles.caregiverInfo}>
+                                <h3>{caregiver.name}</h3>
+                                <p className={styles.experience}>
+                                    <Star size={18} fill="currentColor" />
+                                    {caregiver.experience} of experience
+                                </p>
+                                <p className={styles.bio}>{caregiver.bio}</p>
+                                <div className={styles.specialties}>
+                                    <strong>Specialties:</strong>
+                                    <div className={styles.tags}>
+                                        {caregiver.specialties.map((specialty, i) => (
+                                            <span key={i} className={styles.tag}>{specialty}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+                    </div>
+                </section>
+
+                {/* Cost Calculator */}
+                <section id="calculator" className="section">
+                    <div className="container">
+                        <h2 className="text-center">Cost Calculator</h2>
+                        <p className="text-center" style={{ marginBottom: 'var(--spacing-2xl)', color: 'var(--color-gray-600)' }}>
+                            Get an instant estimate for your care needs
+                        </p>
+
+                        <Card className={styles.calculatorCard}>
+                            <form onSubmit={handleCalculate} className={styles.calculatorForm}>
+                                <div className={styles.formRow}>
+                                    <Select
+                                        label="Service Type"
+                                        value={calculatorData.serviceType}
+                                        onChange={(e) => setCalculatorData({ ...calculatorData, serviceType: e.target.value })}
+                                        required
+                                    >
+                                        <option value="">Select a service</option>
+                                        <option value="personal-care">Personal Care ($35/hr)</option>
+                                        <option value="homemaking">Homemaking ($28/hr)</option>
+                                        <option value="companionship">Companionship ($25/hr)</option>
+                                        <option value="respite">Respite Care ($32/hr)</option>
+                                    </Select>
+
+                                    <Input
+                                        type="number"
+                                        label="Hours Per Week"
+                                        value={calculatorData.hoursPerWeek}
+                                        onChange={(e) => setCalculatorData({ ...calculatorData, hoursPerWeek: e.target.value })}
+                                        min="1"
+                                        max="168"
+                                        required
+                                    />
+                                </div>
+
+                                <div className={styles.formRow}>
+                                    <Input
+                                        label="Your Name"
+                                        value={calculatorData.name}
+                                        onChange={(e) => setCalculatorData({ ...calculatorData, name: e.target.value })}
+                                        required
+                                    />
+
+                                    <Input
+                                        type="email"
+                                        label="Email"
+                                        value={calculatorData.email}
+                                        onChange={(e) => setCalculatorData({ ...calculatorData, email: e.target.value })}
+                                        required
+                                    />
+                                </div>
+
+                                <Input
+                                    type="tel"
+                                    label="Phone Number"
+                                    value={calculatorData.phone}
+                                    onChange={(e) => setCalculatorData({ ...calculatorData, phone: e.target.value })}
+                                    required
+                                />
+
+                                <Button type="submit" size="lg" className={styles.calculateBtn}>
+                                    Calculate Cost
+                                </Button>
+
+                                {estimatedCost !== null && (
+                                    <div className={styles.result}>
+                                        <h3>Estimated Monthly Cost</h3>
+                                        <div className={styles.costAmount}>${estimatedCost.toLocaleString()}</div>
+                                        <p>Based on {calculatorData.hoursPerWeek} hours per week</p>
+                                        <Button variant="secondary" href="/contact">
+                                            Request Consultation
+                                        </Button>
+                                    </div>
+                                )}
+                            </form>
+                        </Card>
+                    </div>
+                </section>
+            </main>
+            <Footer />
+        </>
+    )
+}

@@ -1,0 +1,337 @@
+/* Trust Section */
+.trustSection {
+    background: linear-gradient(135deg, var(--color-green) 0%, #00A651 100%);
+    padding: var(--spacing-3xl) 0;
+}
+
+.trustGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-xl);
+}
+
+.trustItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.trustIcon {
+    color: var(--color-white);
+}
+
+.trustIcon svg {
+    width: 48px;
+    height: 48px;
+}
+
+.trustItem span {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Section Header */
+.sectionHeader {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-3xl);
+}
+
+.sectionHeader h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.sectionHeader p {
+    font-size: 1.125rem;
+    color: var(--color-gray-600);
+}
+
+/* Services Grid */
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+}
+
+.serviceCard {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    transition: all var(--transition-normal);
+}
+
+.serviceCard:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.serviceIconWrapper {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto var(--spacing-lg);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.serviceIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.serviceCard h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-navy);
+}
+
+.serviceCard p {
+    color: var(--color-gray-600);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.featureList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.featureList li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-charcoal);
+    font-size: 0.875rem;
+}
+
+.featureList li svg {
+    color: var(--color-green);
+    flex-shrink: 0;
+}
+
+/* How It Works */
+.stepsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xl);
+    position: relative;
+}
+
+.stepCard {
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+}
+
+.stepNumber {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-green) 100%);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+}
+
+.stepCard h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-navy);
+}
+
+.stepCard p {
+    color: var(--color-gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.stepArrow {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-green);
+}
+
+/* Calculator Section */
+.calculatorSection {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-off-white);
+}
+
+.calculatorCard {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl);
+}
+
+.calculatorForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.calculateBtn {
+    margin-top: var(--spacing-md);
+}
+
+.result {
+    margin-top: var(--spacing-2xl);
+    padding: var(--spacing-2xl);
+    background: linear-gradient(135deg, rgba(0, 122, 51, 0.1) 0%, rgba(0, 166, 81, 0.1) 100%);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.result h3 {
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-md);
+}
+
+.costAmount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-green);
+    font-family: var(--font-heading);
+    margin-bottom: var(--spacing-sm);
+}
+
+.result p {
+    color: var(--color-gray-600);
+    margin-bottom: var(--spacing-xl);
+}
+
+.errorAlert {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: var(--radius-md);
+    color: #c00;
+    font-size: 0.875rem;
+}
+
+.errorAlert svg {
+    flex-shrink: 0;
+}
+
+/* CTA Section */
+.ctaSection {
+    background: linear-gradient(135deg, rgba(0, 51, 102, 0.95) 0%, rgba(0, 122, 51, 0.95) 100%),
+        url('/images/caregiver_with_senior_1764628068719.png') center/cover;
+    padding: var(--spacing-5xl) 0;
+}
+
+.ctaContent {
+    text-align: center;
+    color: var(--color-white);
+    max-width: 700px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-xl) 0;
+}
+
+.ctaContent h2 {
+    color: var(--color-white);
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.ctaContent p {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-2xl);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.ctaButtons {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-bottom: var(--spacing-4xl);
+}
+
+.outlineBtn {
+    background: transparent;
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+}
+
+.outlineBtn:hover {
+    background: var(--color-white);
+    color: var(--color-navy);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .servicesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stepsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stepArrow {
+        display: none;
+    }
+
+    .trustGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .servicesGrid,
+    .stepsGrid,
+    .trustGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .costAmount {
+        font-size: 2.5rem;
+    }
+
+    .ctaContent h2 {
+        font-size: 2rem;
+    }
+
+    .ctaButtons {
+        flex-direction: column;
+    }
+
+    .ctaButtons button,
+    .ctaButtons a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,74 @@
+.socialProof {
+    background-color: var(--color-off-white);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--color-gray-600);
+    font-size: 1.125rem;
+    margin-top: calc(var(--spacing-md) * -1);
+    margin-bottom: var(--spacing-3xl);
+}
+
+.badgesGrid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-3xl);
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 200px;
+}
+
+.badgeIcon {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 8px 24px rgba(0, 51, 102, 0.2);
+    transition: all var(--transition-base);
+}
+
+.badge:hover .badgeIcon {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 51, 102, 0.3);
+}
+
+.badgeTitle {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+}
+
+.badgeDescription {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .badgesGrid {
+        gap: var(--spacing-2xl);
+    }
+
+    .badgeIcon {
+        width: 120px;
+        height: 120px;
+    }
+
+    .badgeTitle {
+        font-size: 1rem;
+    }
+}

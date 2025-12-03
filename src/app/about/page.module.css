@@ -1,0 +1,180 @@
+/* Mission & Vision */
+.missionVision {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-3xl);
+}
+
+.missionBox,
+.visionBox {
+    background-color: var(--color-white);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.missionBox h2,
+.visionBox h2 {
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-md);
+}
+
+.missionBox p,
+.visionBox p {
+    color: var(--color-gray-700);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Story Section */
+.storySection {
+    background-color: var(--color-white);
+}
+
+.story {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.story p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-gray-700);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Values Grid */
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.valueCard {
+    text-align: center;
+}
+
+.valueIcon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+}
+
+.valueCard h3 {
+    font-size: 1.25rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-sm);
+}
+
+.valueCard p {
+    color: var(--color-gray-600);
+    margin: 0;
+}
+
+/* Team Grid */
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-2xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.teamCard {
+    text-align: center;
+}
+
+.teamPhoto {
+    width: 100%;
+    height: 200px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
+    background-color: var(--color-gray-100);
+}
+
+.teamImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teamCard h3 {
+    font-size: 1.125rem;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-xs);
+}
+
+.teamRole {
+    color: var(--color-green);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.teamBio {
+    color: var(--color-gray-600);
+    font-size: 0.9375rem;
+    margin: 0;
+}
+
+/* Stats Section */
+.statsSection {
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+    color: var(--color-white);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-3xl);
+    text-align: center;
+}
+
+.stat {
+    padding: var(--spacing-lg);
+}
+
+.statNumber {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-heading);
+}
+
+.statLabel {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+
+    .valuesGrid,
+    .teamGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .missionVision,
+    .valuesGrid,
+    .teamGrid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .statNumber {
+        font-size: 2.5rem;
+    }
+}
